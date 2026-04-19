@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お気に入りレシピ集</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+    background: #fdf6ec;
+    color: #333;
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 800px; margin: 0 auto; }
+  header {
+    text-align: center;
+    padding: 30px 0;
+    border-bottom: 3px solid #e67e22;
+    margin-bottom: 30px;
+  }
+  header h1 { color: #d35400; font-size: 2.2em; letter-spacing: 0.1em; }
+  header p { color: #888; margin-top: 8px; }
+
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: #fff;
+    border: 2px solid #e67e22;
+    color: #e67e22;
+    padding: 10px 22px;
+    font-size: 1em;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .tab-btn:hover { background: #fff3e0; }
+  .tab-btn.active {
+    background: #e67e22;
+    color: #fff;
+  }
+
+  .recipe {
+    display: none;
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  }
+  .recipe.active { display: block; }
+  .recipe h2 {
+    color: #d35400;
+    border-left: 6px solid #e67e22;
+    padding-left: 12px;
+    margin-bottom: 20px;
+  }
+  .recipe .meta {
+    background: #fdf6ec;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+    color: #666;
+  }
+  .recipe h3 {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #555;
+    border-bottom: 1px dashed #ccc;
+    padding-bottom: 4px;
+  }
+  .recipe ul, .recipe ol { margin-left: 25px; }
+  .recipe li { margin-bottom: 6px; }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #999;
+    font-size: 0.85em;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>お気に入りレシピ集</h1>
+      <p>家庭で作れる定番料理 3 選</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-target="curry">カレーライス</button>
+      <button class="tab-btn" data-target="oyakodon">親子丼</button>
+      <button class="tab-btn" data-target="napolitan">ナポリタン</button>
+    </nav>
+
+    <article id="curry" class="recipe active">
+      <h2>カレーライス</h2>
+      <div class="meta">調理時間：約 40 分 ／ 4 人分</div>
+      <h3>材料</h3>
+      <ul>
+        <li>鶏もも肉または牛こま切れ … 300g</li>
+        <li>玉ねぎ … 2 個</li>
+        <li>にんじん … 1 本</li>
+        <li>じゃがいも … 2 個</li>
+        <li>カレールウ … 1 箱（半箱でも可）</li>
+        <li>水 … 800ml</li>
+        <li>サラダ油 … 大さじ 1</li>
+        <li>ご飯 … 4 膳分</li>
+      </ul>
+      <h3>作り方</h3>
+      <ol>
+        <li>玉ねぎ・にんじん・じゃがいもを一口大に切る。</li>
+        <li>鍋に油を熱し、肉を炒めて色が変わったら野菜を加えてさらに炒める。</li>
+        <li>水を加え、アクを取りながら中火で 15 分ほど煮る。</li>
+        <li>火を止めてカレールウを溶かし、弱火で 10 分ほど煮込む。</li>
+        <li>器にご飯を盛り、カレーをかけて完成。</li>
+      </ol>
+    </article>
+
+    <article id="oyakodon" class="recipe">
+      <h2>親子丼</h2>
+      <div class="meta">調理時間：約 15 分 ／ 2 人分</div>
+      <h3>材料</h3>
+      <ul>
+        <li>鶏もも肉 … 200g</li>
+        <li>玉ねぎ … 1/2 個</li>
+        <li>卵 … 3 個</li>
+        <li>だし汁 … 150ml</li>
+        <li>しょうゆ … 大さじ 2</li>
+        <li>みりん … 大さじ 2</li>
+        <li>砂糖 … 小さじ 1</li>
+        <li>ご飯 … 2 膳分</li>
+        <li>三つ葉または小ねぎ … 適量</li>
+      </ul>
+      <h3>作り方</h3>
+      <ol>
+        <li>鶏もも肉は一口大、玉ねぎは薄切りにする。</li>
+        <li>小さめのフライパンにだし汁・しょうゆ・みりん・砂糖を入れて煮立てる。</li>
+        <li>玉ねぎと鶏肉を加え、中火で 5 分ほど煮る。</li>
+        <li>溶いた卵を回し入れ、半熟になったら火を止める。</li>
+        <li>ご飯の上に乗せ、三つ葉を散らして完成。</li>
+      </ol>
+    </article>
+
+    <article id="napolitan" class="recipe">
+      <h2>ナポリタン</h2>
+      <div class="meta">調理時間：約 20 分 ／ 2 人分</div>
+      <h3>材料</h3>
+      <ul>
+        <li>スパゲッティ（1.6mm） … 200g</li>
+        <li>ウインナー … 4 本</li>
+        <li>玉ねぎ … 1/2 個</li>
+        <li>ピーマン … 2 個</li>
+        <li>マッシュルーム … 4 個（なくても可）</li>
+        <li>ケチャップ … 大さじ 5</li>
+        <li>バター … 10g</li>
+        <li>塩・こしょう … 少々</li>
+        <li>粉チーズ … お好みで</li>
+      </ul>
+      <h3>作り方</h3>
+      <ol>
+        <li>スパゲッティを表示時間より 1 分長めに茹でる。</li>
+        <li>ウインナーは斜め切り、玉ねぎは薄切り、ピーマンは細切りにする。</li>
+        <li>フライパンにバターを溶かし、ウインナー・玉ねぎ・ピーマンを炒める。</li>
+        <li>ケチャップを加えて水分を飛ばすように炒める。</li>
+        <li>茹で上がったパスタを加え、塩こしょうで味を整える。</li>
+        <li>皿に盛り、粉チーズをかけて完成。</li>
+      </ol>
+    </article>
+
+    <footer>
+      &copy; 2026 My Favorite Recipes
+    </footer>
+  </div>
+
+<script>
+  const buttons = document.querySelectorAll('.tab-btn');
+  const recipes = document.querySelectorAll('.recipe');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.target;
+      buttons.forEach(b => b.classList.remove('active'));
+      recipes.forEach(r => r.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
